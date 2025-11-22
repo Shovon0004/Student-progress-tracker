@@ -1,0 +1,9 @@
+package com.example.tracker.repository;
+
+import com.example.tracker.entity.StudentProfile;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface StudentProfileRepository extends JpaRepository<StudentProfile, Long> {
+    Optional<StudentProfile> findByUserId(Long userId);
+}
