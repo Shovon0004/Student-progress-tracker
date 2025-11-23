@@ -23,4 +23,7 @@ public class TeacherProfile {
     private User user;
 
     private String subject;
+
+    // Comma-separated sections (e.g., "10-A,10-B,11-A")
+    private String sections;
 }

@@ -15,4 +15,5 @@ public class AuthenticationResponse {
     private Role role;
     private Long userId;
     private String name;
+    private String profileImage;
 }

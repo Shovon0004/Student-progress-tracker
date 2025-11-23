@@ -23,5 +23,9 @@ public class StudentProfile {
     private User user;
 
     private String className;
-    private String rollNumber;
+    private String section; // e.g., "A", "B", "C"
+    private String rollNumber; // Class roll number
+
+    @Column(unique = true, nullable = false)
+    private String uniqueRollNumber; // Unique identifier for parent login (e.g., "2024-STU-001")
 }

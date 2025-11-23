@@ -4,13 +4,19 @@ import Navbar from './components/Navbar';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import StudentDashboard from './pages/StudentDashboard';
+import Library from './pages/Library';
 import TeacherDashboard from './pages/TeacherDashboard';
 import ParentDashboard from './pages/ParentDashboard';
+import Profile from './pages/Profile';
 import ProtectedRoute from './components/ProtectedRoute';
+
+import Home from './pages/Home';
+
+// ... (imports)
 
 const HomeRedirect = () => {
   const { user } = useAuth();
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Home />; // Show Home page if not logged in
 
   switch (user.role) {
     case 'STUDENT': return <Navigate to="/student-dashboard" replace />;
@@ -29,13 +35,15 @@ function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/" element={<HomeRedirect />} />
 
             <Route element={<ProtectedRoute />}>
-              <Route path="/" element={<HomeRedirect />} />
+              <Route path="/profile" element={<Profile />} />
             </Route>
 
             <Route element={<ProtectedRoute allowedRoles={['STUDENT']} />}>
               <Route path="/student-dashboard" element={<StudentDashboard />} />
+              <Route path="/library" element={<Library />} />
             </Route>
 
             <Route element={<ProtectedRoute allowedRoles={['TEACHER']} />}>
